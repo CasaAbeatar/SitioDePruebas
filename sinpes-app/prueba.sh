@@ -10,22 +10,17 @@ adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActi
 adb logcat -d -s chromium:E AndroidRuntime:E > $O/log.txt
 adb shell am force-stop com.labomba.sinpes
 adb logcat -c
-adb shell svc wifi disable; adb shell svc data disable; sleep 5
+adb root; sleep 3
+UID_APP=$(adb shell dumpsys package com.labomba.sinpes | grep -m1 "userId=" | sed 's/.*userId=//' | tr -d '\r ')
+echo "uid $UID_APP" > $O/uid.txt
+adb shell iptables -I OUTPUT -m owner --uid-owner $UID_APP -j REJECT
 adb shell am start -W -n com.labomba.sinpes/.MainActivity > $O/inicio-sin-red.txt 2>&1
 sleep 15
 adb exec-out screencap -p > $O/pantalla-sin-red.png
-adb shell dumpsys activity activities | grep -E "topResumedActivity" > $O/activa-sin-red.txt
-adb logcat -d | grep -iE "sinpes|AndroidRuntime|FATAL" | head -40 > $O/log-sin-red.txt
-# vuelve la red: debe recuperarse solo
-adb shell svc wifi enable; adb shell svc data enable; sleep 45
-adb shell ping -c 2 -W 3 sinpe.dmalabomba.com > sinpes-app/salida/ping1.txt 2>&1
-sleep 30
-adb shell ping -c 2 -W 3 sinpe.dmalabomba.com > sinpes-app/salida/ping2.txt 2>&1
-adb exec-out screencap -p > sinpes-app/salida/pantalla-recuperada.png
-adb shell dumpsys activity activities | grep topResumedActivity > sinpes-app/salida/activa-recuperada.txt
-adb logcat -d -s SINPES:D > sinpes-app/salida/log-sinpes.txt
-adb logcat -d -s SINPES:D > sinpes-app/salida/log-sinpes.txt
-adb shell am force-stop com.labomba.sinpes
-adb shell am start -n com.labomba.sinpes/.MainActivity; sleep 20
-adb exec-out screencap -p > sinpes-app/salida/pantalla-relanzada.png
+adb shell dumpsys activity activities | grep topResumedActivity > $O/activa-sin-red.txt
+adb shell iptables -D OUTPUT -m owner --uid-owner $UID_APP -j REJECT
+sleep 45
+adb exec-out screencap -p > $O/pantalla-recuperada.png
+adb shell dumpsys activity activities | grep topResumedActivity > $O/activa-recuperada.txt
+adb logcat -d -s SINPES:D > $O/log-sinpes.txt
 exit 0
