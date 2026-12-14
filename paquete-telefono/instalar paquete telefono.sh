@@ -37,7 +37,7 @@ RES_SMS="omitida"; RES_SINPES="omitida"
 if [ -z "${SIN_SMS:-}" ]; then
   echo; echo "######## 1) App de SMS ########"
   if [ "$(sha "$DIR/configurar telefono.sh")" != "$SHA_CONFIGURAR" ]; then echo "El SHA-256 de configurar telefono.sh no coincide. No se ejecuta."; RES_SMS="NO SE EJECUTO (huella distinta)"
-  else bash "$DIR/configurar telefono.sh" </dev/null && RES_SMS="corrida terminada (ver arriba el detalle hecho / no se pudo / falta manual)" || RES_SMS="termino con aviso (ver arriba)"; fi
+  else bash "$DIR/configurar telefono.sh" </dev/null && RES_SMS="corrida terminada (ver arriba el detalle hecho / no se pudo / falta manual)" || RES_SMS="terminada con pendientes manuales o sin CODIGO (detalle arriba)"; fi
 fi
 if [ -z "${SIN_SINPES:-}" ]; then
   echo; echo "######## 2) App SINPES ########"
