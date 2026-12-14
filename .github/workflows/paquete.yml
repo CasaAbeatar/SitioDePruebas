@@ -1,0 +1,33 @@
+name: paquete
+on:
+  push:
+    branches: [sinpes-prueba]
+    paths: ['paquete-telefono/**', '.github/workflows/paquete.yml']
+permissions:
+  contents: write
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [29, 34]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Habilitar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: bash paquete-telefono/prueba-paquete.sh
+      - name: Guardar resultados
+        if: always()
+        run: |
+          git config user.name "paquete-prueba"; git config user.email "paquete@users.noreply.github.com"
+          git checkout -q --orphan res && git rm -rf -q --cached . && git add -f resultados-paquete && git commit -q -m "Resultados del paquete api ${{ matrix.api }}" && git push origin res:paquete-resultados-${{ matrix.api }} --force
