@@ -12,7 +12,7 @@
 # Reversa: adb uninstall com.labomba.sinpes (SINPES). La app de SMS: ver el final de configurar telefono.sh.
 DIR="$(cd "$(dirname "$0")" && pwd)"
 SHA_CONFIGURAR="31315ee5fb35a43e4be09a15152fa54170e9758ef02d179aebd62503d3df15e4"
-SHA_SINPES="a83aa6a875801a8cab7ee7cacf42d1983c6906b3b5416a0cbf0658b5803940c3"
+SHA_SINPES="4a1466b3649240c00b9ba34546bc4ac6b514b5f47abf66ba6b6e6820b0e31308"
 SALIDA="${SALIDA:-$HOME/Downloads/resultado paquete telefono.txt}"
 CAPTURA="${CAPTURA:-$HOME/Downloads/pantalla paquete telefono.png}"
 if [ -z "${ADB:-}" ]; then
@@ -43,7 +43,12 @@ if [ -z "${SIN_SINPES:-}" ]; then
   echo; echo "######## 2) App SINPES ########"
   if [ "$(sha "$DIR/SINPES.apk")" != "$SHA_SINPES" ]; then echo "El SHA-256 de SINPES.apk no coincide. No se instala."; RES_SINPES="NO SE INSTALO (huella distinta)"
   else
-    "$ADB" $ARGS install -r "$DIR/SINPES.apk" </dev/null 2>&1
+    R="$("$ADB" $ARGS install -r "$DIR/SINPES.apk" </dev/null 2>&1)"; echo "$R"
+    if echo "$R" | grep -q "INSTALL_FAILED_UPDATE_INCOMPATIBLE"; then
+      echo "SINPES instalada antes con otra firma: se desinstala SOLO SINPES (solo guarda el PIN) y se instala de nuevo."
+      "$ADB" $ARGS uninstall com.labomba.sinpes </dev/null 2>&1
+      "$ADB" $ARGS install "$DIR/SINPES.apk" </dev/null 2>&1
+    fi
     "$ADB" $ARGS shell pm list packages </dev/null | grep -q com.labomba.sinpes && RES_SINPES="instalada" || RES_SINPES="NO SE INSTALO"
     "$ADB" $ARGS shell dumpsys package com.labomba.sinpes </dev/null | grep -E "versionName"
     "$ADB" $ARGS shell am start -W -n com.labomba.sinpes/.MainActivity </dev/null 2>&1

@@ -3,6 +3,7 @@
 cd "$(dirname "$0")"
 O=../resultados-paquete; mkdir -p $O
 export ADB=$(command -v adb) SALIDA="$PWD/$O/salida1.txt" CAPTURA="$PWD/$O/pantalla1.png"
+adb install vieja-firma-distinta.apk > $O/instala-vieja.txt 2>&1
 bash "./instalar paquete telefono.sh" > /dev/null 2>&1
 export SALIDA="$PWD/$O/salida2.txt" CAPTURA="$PWD/$O/pantalla2.png"
 bash "./instalar paquete telefono.sh" > /dev/null 2>&1

@@ -9,6 +9,14 @@ android {
     versionCode 2
     versionName "1.1"
   }
-  buildTypes { release { minifyEnabled false; signingConfig signingConfigs.debug } }
+  signingConfigs {
+    sinpes {
+      storeFile file(System.getenv("SINPES_KEYSTORE") ?: "../../nada.p12")
+      storePassword System.getenv("SINPES_PASS")
+      keyAlias "sinpes"
+      keyPassword System.getenv("SINPES_PASS")
+    }
+  }
+  buildTypes { release { minifyEnabled false; signingConfig (System.getenv("SINPES_KEYSTORE") ? signingConfigs.sinpes : signingConfigs.debug) } }
   compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
