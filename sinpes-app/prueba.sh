@@ -17,7 +17,10 @@ adb exec-out screencap -p > $O/pantalla-sin-red.png
 adb shell dumpsys activity activities | grep -E "topResumedActivity" > $O/activa-sin-red.txt
 adb logcat -d | grep -iE "sinpes|AndroidRuntime|FATAL" | head -40 > $O/log-sin-red.txt
 # vuelve la red: debe recuperarse solo
-adb shell svc wifi enable; adb shell svc data enable; sleep 40
+adb shell svc wifi enable; adb shell svc data enable; sleep 45
+adb shell ping -c 2 -W 3 sinpe.dmalabomba.com > sinpes-app/salida/ping1.txt 2>&1
+sleep 30
+adb shell ping -c 2 -W 3 sinpe.dmalabomba.com > sinpes-app/salida/ping2.txt 2>&1
 adb exec-out screencap -p > sinpes-app/salida/pantalla-recuperada.png
 adb shell dumpsys activity activities | grep topResumedActivity > sinpes-app/salida/activa-recuperada.txt
 exit 0
