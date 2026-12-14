@@ -1,0 +1,9 @@
+===== Mon Dec 14 23:25:21 UTC 2026 =====
+Telefono: Android SDK built for x86_64 (Android 10)
+
+######## 2) App SINPES ########
+El SHA-256 de SINPES.apk no coincide. No se instala.
+
+######## RESUMEN ########
+App de SMS: omitida
+App SINPES: NO SE INSTALO (huella distinta)

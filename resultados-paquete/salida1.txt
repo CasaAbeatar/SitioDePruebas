@@ -1,0 +1,112 @@
+===== Mon Dec 14 23:23:55 UTC 2026 =====
+Telefono: Android SDK built for x86_64 (Android 10)
+
+######## 1) App de SMS ########
+
+==> Buscando el telefono conectado por USB
+    Telefono: google Android SDK built for x86_64, Android 10 (API 29), serial emulator-5554
+
+==> Preparando la app 2.13.0
+    Descargando de pagos.dmalabomba.com ...
+    [hecho] SHA-256 verificado: 6c048307f32d52fa6f4852240fa4affed02650516a6e1d54756023de79cf05ee
+    La app no estaba instalada: se instala nueva.
+
+==> Instalando encima (si el telefono muestra un aviso para instalar por USB, acepte)
+    Performing Streamed Install
+    Success
+    [hecho] Instalada la version 2.13.0
+
+==> Esperando unos segundos a que Android termine de registrar la instalacion
+
+==> Ajustes restringidos (Android 13 o mas)
+    No aplica en Android 10.
+
+==> Permisos de la app (SMS, avisos, ubicacion, telefono)
+    [hecho] Pedidos los permisos de ejecucion
+
+==> Ajustes seguros (WRITE_SECURE_SETTINGS, solo se puede por adb)
+    [hecho] Pedido WRITE_SECURE_SETTINGS
+
+==> Permisos especiales (uso de apps, superposicion, ajustes del sistema, segundo plano, instalar)
+    [hecho] Pedidos los permisos especiales
+
+==> No molestar (acceso a la politica de notificaciones)
+    [hecho] Pedido el acceso a No molestar
+
+==> Ancla (acceso a notificaciones) y pantalla remota (accesibilidad)
+    [hecho] Pedida el ancla
+    La pantalla remota necesita Android 11 o mas: en Android 10 no aplica.
+
+==> Bateria: sin restriccion, segundo plano y datos sin limite
+    Added: tech.bogomolov.incomingsmsgateway
+    [hecho] Pedida la lista blanca de bateria y de datos
+
+==> Depuracion: quitar el tiempo de espera de la autorizacion de ADB
+    No aplica en Android 10 (la autorizacion no caduca).
+
+==> Abriendo la app
+    [hecho] App abierta
+
+==> Autoconfiguracion: la app pide al servidor su regla de reenvio y su latido
+    [aviso] No se dio CODIGO: la app quedo sin regla de reenvio ni latido. Pida un codigo nuevo a Claude y repita el comando.
+
+==> Dejando ADB listo por Wi-Fi (puerto 5555)
+    restarting in TCP mode port: 5555
+
+=====================================================================
+ RESULTADO en google Android SDK built for x86_64 (Android 10)
+=====================================================================
+
+HECHO (comprobado en el telefono):
+  - Permiso para recibir SMS
+  - Permiso para leer SMS anteriores
+  - Ubicacion (fina)
+  - Ubicacion (aproximada)
+  - Estado del telefono y de la SIM
+  - Ubicacion «siempre»
+  - Ajustes seguros (reactivacion automatica de permisos)
+  - Acceso al uso de aplicaciones
+  - Mostrarse sobre otras apps
+  - Modificar ajustes del sistema
+  - Segundo plano permitido
+  - Segundo plano sin restriccion
+  - Instalar apps desconocidas (actualizacion sin pantalla de confirmacion)
+  - Bateria sin restriccion (lista blanca de Doze)
+  - Datos sin restriccion con el ahorro de datos
+  - Ahorro de bateria apagado
+  - Acceso a «No molestar»
+  - Ancla (acceso a notificaciones) activada
+  - La app esta abierta y corriendo
+  - ADB por Wi-Fi listo en el puerto 5555 (hasta que se reinicie el telefono)
+
+NO SE PUDO:
+  - Regla de reenvio y latido (falto el CODIGO de un solo uso)
+
+FALTA MANUAL (del HONOR, no se puede por adb):
+  - Inicio automático de la app (HONOR: Ajustes > Aplicaciones > Inicio de aplicaciones > SMS Reenviador La Bomba > Administrar manualmente, y activar los tres)
+  - Datos de red en espera / Wi-Fi activo con la pantalla apagada (HONOR: Ajustes > Batería > Más ajustes de batería, o en la app Salud del teléfono)
+  - Tocar «Ya lo hice» en la app (Salud del teléfono) para esos dos puntos: la app no puede leerlos
+
+Para volver por Wi-Fi mas tarde (Mac y telefono en la misma red):
+  ./adb connect 10.0.2.16:5555
+
+
+######## 2) App SINPES ########
+Performing Streamed Install
+adb: failed to install /home/runner/work/SitioDePruebas/SitioDePruebas/paquete-telefono/SINPES.apk: Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package com.labomba.sinpes signatures do not match previously installed version; ignoring!]
+SINPES instalada antes con otra firma: se desinstala SOLO SINPES (solo guarda el PIN) y se instala de nuevo.
+Success
+Performing Streamed Install
+Success
+    versionName=1.1
+Starting: Intent { cmp=com.labomba.sinpes/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.labomba.sinpes/.MainActivity
+TotalTime: 1434
+WaitTime: 1468
+Complete
+
+######## RESUMEN ########
+App de SMS: terminada con pendientes manuales o sin CODIGO (detalle arriba)
+App SINPES: instalada
