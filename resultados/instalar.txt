@@ -1,0 +1,5 @@
+Performing Streamed Install
+Success
+package:com.labomba.sinpes
+priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+com.labomba.sinpes/.MainActivity

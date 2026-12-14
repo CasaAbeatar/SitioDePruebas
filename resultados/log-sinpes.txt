@@ -1,0 +1,4 @@
+--------- beginning of main
+12-14 23:25:33.146  4853  4929 D SINPES  : red disponible
+12-14 23:25:33.656  4853  4853 D SINPES  : revision: false
+12-14 23:25:35.633  4853  4853 D SINPES  : revision: true

@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.labomba.sinpes/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.labomba.sinpes/.MainActivity
+TotalTime: 941
+WaitTime: 944
+Complete

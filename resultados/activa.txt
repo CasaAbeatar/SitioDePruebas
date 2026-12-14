@@ -1,0 +1,1 @@
+    topResumedActivity=ActivityRecord{1404e58 u0 com.labomba.sinpes/.MainActivity t8}
