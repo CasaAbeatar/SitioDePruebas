@@ -24,3 +24,5 @@ adb shell ping -c 2 -W 3 sinpe.dmalabomba.com > sinpes-app/salida/ping2.txt 2>&1
 adb exec-out screencap -p > sinpes-app/salida/pantalla-recuperada.png
 adb shell dumpsys activity activities | grep topResumedActivity > sinpes-app/salida/activa-recuperada.txt
 exit 0
+adb logcat -d -s SINPES:D > sinpes-app/salida/log-sinpes.txt
+exit 0
