@@ -9,7 +9,11 @@ adb exec-out screencap -p > $O/pantalla-1.png
 adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" > $O/activa.txt
 adb logcat -d -s chromium:E AndroidRuntime:E > $O/log.txt
 adb shell am force-stop com.labomba.sinpes
-adb shell svc wifi disable; adb shell svc data disable
-adb shell am start -n com.labomba.sinpes/.MainActivity; sleep 12
+adb logcat -c
+adb shell svc wifi disable; adb shell svc data disable; sleep 5
+adb shell am start -W -n com.labomba.sinpes/.MainActivity > $O/inicio-sin-red.txt 2>&1
+sleep 15
 adb exec-out screencap -p > $O/pantalla-sin-red.png
+adb shell dumpsys activity activities | grep -E "topResumedActivity" > $O/activa-sin-red.txt
+adb logcat -d | grep -iE "sinpes|AndroidRuntime|FATAL" | head -40 > $O/log-sin-red.txt
 exit 0
