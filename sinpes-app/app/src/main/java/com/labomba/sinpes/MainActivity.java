@@ -31,11 +31,14 @@ public class MainActivity extends Activity {
         String host = r.getUrl().getHost();
         return host == null || !(host.equals("sinpe.dmalabomba.com") || host.endsWith(".supabase.co"));
       }
-      @Override public void onPageStarted(WebView v, String u, Bitmap f) { if (!u.startsWith("data:")) fallo = false; }
+      @Override public void onPageStarted(WebView v, String u, Bitmap f) { if (!u.contains("sin-conexion")) fallo = false; }
       @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
         if (r.isForMainFrame()) {
           fallo = true;
-          v.loadDataWithBaseURL(null, "<meta name=viewport content='width=device-width,initial-scale=1'><body style='font-family:sans-serif;background:#FBF5E9;color:#B81622;text-align:center;padding-top:30vh'><h2>Sin conexión</h2><p>Reintentando...</p></body>", "text/html", "utf-8", null);
+          final WebView vv = v;
+          h.post(new Runnable() { public void run() {
+            vv.loadDataWithBaseURL("https://sinpe.dmalabomba.com/sin-conexion", "<meta name=viewport content='width=device-width,initial-scale=1'><body style='font-family:sans-serif;background:#FBF5E9;color:#B81622;text-align:center;padding-top:30vh'><h2>Sin conexi&oacute;n</h2><p>Reintentando...</p></body>", "text/html", "utf-8", null);
+          } });
           h.removeCallbacks(reintento);
           h.postDelayed(reintento, 10000);
         }
