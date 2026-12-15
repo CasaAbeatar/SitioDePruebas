@@ -6,7 +6,7 @@ adb install -r $APK > $O/1-instalar.txt 2>&1
 adb install -r sinpes-app/prueba-control/reenviador.apk >> $O/1-instalar.txt 2>&1
 adb shell settings get secure user_setup_complete > $O/2-setup.txt
 adb shell dumpsys account | grep -c "Account {" > $O/2-cuentas.txt
-adb shell dpm set-device-owner com.labomba.sinpes/.AdminReceiver > $O/3-propietario.txt 2>&1
+for t in 1 2 3; do adb shell dpm set-device-owner com.labomba.sinpes/.AdminReceiver > $O/3-propietario.txt 2>&1; grep -q Success $O/3-propietario.txt && break; sleep 10; done
 adb shell dpm list-owners > $O/3-lista.txt 2>&1
 grep -q "Success" $O/3-propietario.txt && echo "OK quedó como propietario del dispositivo" >> $V || echo "FALLO propietario: $(cat $O/3-propietario.txt | head -2 | tr '\n' ' ')" >> $V
 sleep 3

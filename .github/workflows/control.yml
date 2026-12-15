@@ -27,7 +27,7 @@ jobs:
         with:
           api-level: 34
           arch: x86_64
-          target: google_apis
+          target: default
           disable-animations: true
           script: bash sinpes-app/prueba-control.sh
       - name: Guardar resultados
