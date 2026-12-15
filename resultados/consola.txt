@@ -1,0 +1,3 @@
+tr: range-endpoints of ' -\012' are in reverse collating sequence order
+Listo: /home/runner/work/SitioDePruebas/SitioDePruebas/revision-equipo/salida/descargas/diagnostico completo .txt
+codigo de salida: 0

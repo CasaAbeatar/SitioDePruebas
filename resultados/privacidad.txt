@@ -1,0 +1,1 @@
+===== PROPIEDADES DEL SISTEMA (getprop sin serie, IMEI ni direcciones) =====

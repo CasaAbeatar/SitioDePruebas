@@ -1,0 +1,9 @@
+revision-equipo/salida/descargas:
+Apps copiadas 
+diagnostico completo .txt
+
+revision-equipo/salida/descargas/Apps copiadas :
+com.labomba.sinpes
+
+revision-equipo/salida/descargas/Apps copiadas /com.labomba.sinpes:
+base.apk

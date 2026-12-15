@@ -1,0 +1,11 @@
+OK archivo de diagnóstico creado
+OK sección EQUIPO
+OK sección SEGURIDAD Y ARRANQUE
+OK sección ADMINISTRACIÓN DEL EQUIPO
+OK sección BATERÍA Y AHORRO
+OK sección APPS INSTALADAS POR EL USUARIO
+OK sección COPIA DE APPS
+OK sección FIN
+OK lista la app instalada
+OK copió el APK de la app
+AVISO líneas con datos de identificación (revisar privacidad.txt)
