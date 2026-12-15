@@ -1,16 +1,16 @@
 #!/bin/bash
 # Deja un teléfono NUEVO (sin cuentas) como equipo de la empresa con control total: SINPES 1.2 como propietaria del dispositivo,
 # las mismas apps que Pollos 1 y los permisos dados sin tocar el teléfono. Grupo DMA-La Bomba, 15 dic 2026.
-# Uso: bash ~/Downloads/"Paquete control total"/"instalar control total.sh"      (un solo teléfono conectado; SERIAL=xxxx si hay más)
+# Uso: bash ~/Downloads/"Paquete de software telefono"/"instalar control total.sh"   (o por el paquete completo: instalar paquete telefono.sh)      (un solo teléfono conectado; SERIAL=xxxx si hay más)
 # Variables: ADB (ruta de adb), SERIAL, COPIAS (carpeta con las apps copiadas de Pollos 1), SALIDA (carpeta del resultado).
 # Antes de cambiar nada comprueba: un solo teléfono, modelo BLK-L03, sin propietario y sin cuentas. Si algo no se cumple, se detiene y no toca nada.
 # Reversa: reseteo de fábrica (quita al propietario). Las apps se pueden desinstalar con adb después de quitar el bloqueo; las apps desactivadas se reactivan con: adb shell pm enable --user 0 <paquete>.
 AQUI="$(cd "$(dirname "$0")" && pwd)"
 ADB="${ADB:-$HOME/Downloads/platform-tools/adb}"; [ -x "$ADB" ] || ADB="$(command -v adb)"
-COPIAS="${COPIAS:-$HOME/Downloads/Apps copiadas BLK-L03 9393}"
+COPIAS="${COPIAS:-$AQUI/Apps de Pollos 1}"
 SALIDA="${SALIDA:-$HOME/Downloads}"
 MODELO_ESPERADO="${MODELO_ESPERADO:-BLK-L03}"
-APK="$AQUI/SINPES 1.2.apk"
+APK="$AQUI/SINPES.apk"
 [ -n "$ADB" ] || { echo "No encuentro adb."; exit 1; }
 "$ADB" start-server >/dev/null 2>&1
 if [ -n "$SERIAL" ]; then S="$SERIAL"; else
@@ -68,6 +68,15 @@ for P in tech.bogomolov.incomingsmsgateway; do
 done
 w "Pantalla encendida cargando: $(SH settings get global stay_on_while_plugged_in) (7 = siempre)"
 w "Apps de usuario ahora: $(SH pm list packages -3 | sed 's/package://' | tr '\n' ' ')"
+# 6. Reenviador de SMS configurado solo (regla de reenvío y latido): únicamente si se da CODIGO de un solo uso (lo da Claude; conviene darlo con el chip ya puesto).
+if [ -n "$CODIGO" ] && [ -f "$AQUI/configurar telefono.sh" ]; then
+  w ""; w "== Reenviador de SMS: regla de reenvío y latido =="
+  ADB="$ADB" SERIAL="$S" CODIGO="$CODIGO" SIN_TCPIP=1 FORZAR="${FORZAR:-}" bash "$AQUI/configurar telefono.sh" </dev/null 2>&1 | tail -40 >> "$R"
+  w "(detalle completo arriba en este archivo)"
+else
+  w ""; w "Reenviador de SMS sin regla ni latido: falta CODIGO de un solo uso (se hace al pasar el chip)."
+fi
+
 SH input keyevent KEYCODE_WAKEUP; SH input keyevent KEYCODE_HOME; sleep 1
 "$ADB" -s "$S" exec-out screencap -p > "$SALIDA/pantalla control total $ETQ.png" 2>/dev/null
 w ""; w "FIN. Resultado en: $R"
