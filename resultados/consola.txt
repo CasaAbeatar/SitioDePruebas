@@ -1,0 +1,9 @@
+PIN de SINPES · 15/12/2026 15:05:26
+Teléfono: sdk_gphone64_x86_64 · Android 14
+SINPES instalada: versión versionName=1.1
+App abierta. Esperando que cargue…
+La app pide el PIN. Escribiéndolo…
+Segundo intento tocando el campo del PIN.
+NO ENTRÓ: la app sigue pidiendo el PIN (revisar la captura).
+Captura: /home/runner/Downloads/pantalla pin sinpes.png
+Resultado guardado en: /home/runner/Downloads/resultado pin sinpes.txt

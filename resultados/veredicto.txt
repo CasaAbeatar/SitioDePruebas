@@ -1,0 +1,1 @@
+OK: la página contestó PIN incorrecto, el script escribió y envió el PIN
