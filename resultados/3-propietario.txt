@@ -1,0 +1,2 @@
+Success: Device owner set to package com.labomba.sinpes/.AdminReceiver
+Active admin set to component com.labomba.sinpes/.AdminReceiver

@@ -1,0 +1,2 @@
+Broadcasting: Intent { act=com.labomba.sinpes.APLICAR flg=0x400000 cmp=com.labomba.sinpes/.ArranqueReceiver }
+Broadcast completed: result=0

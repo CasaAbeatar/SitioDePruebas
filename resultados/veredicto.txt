@@ -1,0 +1,5 @@
+OK quedó como propietario del dispositivo
+OK permisos concedidos sin tocar el teléfono (5 de 5)
+OK pantalla encendida cargando
+OK no se puede desinstalar
+OK la app abre normal siendo propietaria

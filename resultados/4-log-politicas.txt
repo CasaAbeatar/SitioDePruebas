@@ -1,0 +1,11 @@
+--------- beginning of main
+12-15 15:50:40.768  2198  2198 D SINPES-POL: administrador habilitado
+12-15 15:50:40.876  2198  2198 D SINPES-POL: guardado 2026-12-15 15:50:40
+12-15 15:50:40.876  2198  2198 D SINPES-POL: dueno=true
+12-15 15:50:40.876  2198  2198 D SINPES-POL: permisos com.labomba.sinpes: 6 concedidos, 0 no aplicables
+12-15 15:50:40.876  2198  2198 D SINPES-POL: permisos tech.bogomolov.incomingsmsgateway: 6 concedidos, 0 no aplicables
+12-15 15:50:40.876  2198  2198 D SINPES-POL: sin desinstalar com.labomba.sinpes: ok
+12-15 15:50:40.876  2198  2198 D SINPES-POL: sin desinstalar tech.bogomolov.incomingsmsgateway: ok
+12-15 15:50:40.876  2198  2198 D SINPES-POL: sin cierre forzado: ok
+12-15 15:50:40.876  2198  2198 D SINPES-POL: pantalla encendida cargando: ok
+12-15 15:50:40.876  2198  2198 D SINPES-POL: modelo=Android SDK built for x86_64 android=14
