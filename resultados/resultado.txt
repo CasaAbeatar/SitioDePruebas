@@ -1,0 +1,33 @@
+CONTROL TOTAL · 15/12/2026 15:59:30 · Android SDK built for x86_64 · serie terminada en 5554
+Comprobaciones: un teléfono, BLK-L03, sin propietario, sin cuentas. Todo bien.
+
+== SINPES 1.2 ==
+Success
+== Propietario del dispositivo ==
+Success: Device owner set to package com.labomba.sinpes/.AdminReceiver
+Active admin set to component com.labomba.sinpes/.AdminReceiver
+
+== Apps de Pollos 1 ==
+tech.bogomolov.incomingsmsgateway: Success
+com.whatsapp.w4b: no está la copia en /home/runner/work/SitioDePruebas/SitioDePruebas/instalador-prueba/paquete/Apps de Pollos 1/com.whatsapp.w4b
+com.google.android.safetycore: no está la copia en /home/runner/work/SitioDePruebas/SitioDePruebas/instalador-prueba/paquete/Apps de Pollos 1/com.google.android.safetycore
+com.google.android.verifier: no está la copia en /home/runner/work/SitioDePruebas/SitioDePruebas/instalador-prueba/paquete/Apps de Pollos 1/com.google.android.verifier
+com.google.android.calculator: no está la copia en /home/runner/work/SitioDePruebas/SitioDePruebas/instalador-prueba/paquete/Apps de Pollos 1/com.google.android.calculator
+
+== Apps desactivadas igual que en Pollos 1 ==
+
+== Políticas y permisos ==
+Lista blanca de batería: 2 de 2
+Propietario: 1 owner: User  0: admin=com.labomba.sinpes/.AdminReceiver,DeviceOwner,Affiliated 
+tech.bogomolov.incomingsmsgateway READ_SMS: android.permission.READ_SMS: granted=true
+tech.bogomolov.incomingsmsgateway RECEIVE_SMS: android.permission.RECEIVE_SMS: granted=true
+tech.bogomolov.incomingsmsgateway READ_PHONE_STATE: android.permission.READ_PHONE_STATE: granted=true
+tech.bogomolov.incomingsmsgateway POST_NOTIFICATIONS: android.permission.POST_NOTIFICATIONS: granted=true
+tech.bogomolov.incomingsmsgateway ACCESS_FINE_LOCATION: android.permission.ACCESS_FINE_LOCATION: granted=true
+tech.bogomolov.incomingsmsgateway WRITE_SECURE_SETTINGS: android.permission.WRITE_SECURE_SETTINGS: granted=true
+Pantalla encendida cargando: 7 (7 = siempre)
+Apps de usuario ahora: tech.bogomolov.incomingsmsgateway com.labomba.sinpes 
+
+Reenviador de SMS sin regla ni latido: falta CODIGO de un solo uso (se hace al pasar el chip).
+
+FIN. Resultado en: /home/runner/work/SitioDePruebas/SitioDePruebas/instalador-prueba/salida/desc/resultado control total Android SDK built for x86-64 5554.txt

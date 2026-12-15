@@ -1,0 +1,6 @@
+OK paso 0: propietario del dispositivo
+OK permisos del reenviador
+OK resumen del paquete
+OK paso 2: SINPES instalada encima
+OK SINPES es 1.2
+OK repetir: paso 0 se detiene sin tocar nada

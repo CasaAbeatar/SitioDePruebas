@@ -1,0 +1,26 @@
+/home/runner/work/SitioDePruebas/SitioDePruebas/instalador-prueba/salida/desc: Is a directory (os error 21)
+===== Tue Dec 15 15:59:49 UTC 2026 =====
+Telefono: Android SDK built for x86_64 (Android 14)
+
+######## 0) Control total del teléfono ########
+CONTROL TOTAL · 15/12/2026 15:59:49 · Android SDK built for x86_64 · serie terminada en 5554
+DETENIDO: el teléfono ya tiene propietario: 1 owner:
+User  0: admin=com.labomba.sinpes/.AdminReceiver,DeviceOwner,Affiliated. No se cambió nada.
+
+######## 2) App SINPES ########
+Performing Streamed Install
+Success
+    versionName=1.2
+Starting: Intent { cmp=com.labomba.sinpes/.MainActivity }
+Status: ok
+LaunchState: WARM
+Activity: com.labomba.sinpes/.MainActivity
+TotalTime: 589
+WaitTime: 592
+Complete
+instalador-prueba/paquete/instalar paquete telefono.sh: line 65: /home/runner/Downloads/pantalla paquete telefono.png: No such file or directory
+
+######## RESUMEN ########
+Control total: detenido por las comprobaciones previas o con error (ver arriba); el resto del paquete sigue
+App de SMS: omitida
+App SINPES: instalada

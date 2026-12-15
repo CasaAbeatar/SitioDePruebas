@@ -1,0 +1,3 @@
+CONTROL TOTAL · 15/12/2026 15:59:49 · Android SDK built for x86_64 · serie terminada en 5554
+DETENIDO: el teléfono ya tiene propietario: 1 owner:
+User  0: admin=com.labomba.sinpes/.AdminReceiver,DeviceOwner,Affiliated. No se cambió nada.
