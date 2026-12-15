@@ -2,6 +2,10 @@
   <uses-permission android:name="android.permission.INTERNET"/>
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+  <queries>
+    <package android:name="tech.bogomolov.incomingsmsgateway"/>
+    <package android:name="com.whatsapp.w4b"/>
+  </queries>
   <application android:label="SINPES" android:icon="@mipmap/ic_launcher" android:allowBackup="false"
       android:usesCleartextTraffic="false" android:theme="@style/T">
     <activity android:name=".MainActivity" android:exported="true"
